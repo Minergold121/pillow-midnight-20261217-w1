@@ -18,7 +18,8 @@ LIMIT = 140
 def main() -> None:
     assert TEXT == TEXT.strip()
     assert TEXT.endswith(".")
-    assert "\n" not in TEXT
+    assert "\n" not in TEXT and "  " not in TEXT
+    assert "not a pancake" in TEXT and "cool side" in TEXT
     assert 1 <= len(TEXT) <= LIMIT, len(TEXT)
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as handle:
